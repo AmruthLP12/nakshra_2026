@@ -4,11 +4,13 @@ import '../styles/global.css';
 export interface Props {
   title?: string;
   description?: string;
+  bodyClass?: string;
 }
 
 const {
   title = 'Nakshara – Smart Systems. Stellar Results.',
   description = 'Nakshara builds intelligent, scalable AI and SaaS systems that empower businesses to innovate, automate, and grow with confidence.',
+  bodyClass = 'bg-gray-50 text-slate-600',
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://nakshara.vercel.app');
@@ -62,7 +64,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://nakshara
 
     <title>{title}</title>
   </head>
-  <body class="bg-gray-50 text-slate-600 antialiased">
+  <body class={`${bodyClass} antialiased`}>
     <slot />
   </body>
 </html>
