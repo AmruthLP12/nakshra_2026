@@ -1,0 +1,68 @@
+---
+import '../styles/global.css';
+
+export interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Nakshara – Smart Systems. Stellar Results.',
+  description = 'Nakshara builds intelligent, scalable AI and SaaS systems that empower businesses to innovate, automate, and grow with confidence.',
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://nakshara.vercel.app');
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Google Search Console -->
+    <meta name="google-site-verification" content="m3gcO3z77CpmDFtlEBa5Qk-g2yMOUvIFj34TKqbJMoU" />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:site_name" content="Nakshara" />
+    <meta property="og:image" content="/og-image.png" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="/og-image.png" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- JSON-LD Structured Data (Organization) -->
+    <script type="application/ld+json" is:inline set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Nakshara",
+      "url": "https://nakshara.vercel.app",
+      "logo": "https://nakshara.vercel.app/favicon.svg",
+      "sameAs": [
+        "https://linkedin.com/company/nakshara",
+        "https://github.com/nakshara",
+        "https://x.com/nakshara",
+        "https://amruthlp.vercel.app",
+        "https://technodrishti.vercel.app/"
+      ],
+      "description": "Nakshara builds intelligent, scalable AI and SaaS systems for the modern enterprise."
+    })} />
+    <slot name="head" />
+
+    <title>{title}</title>
+  </head>
+  <body class="bg-gray-50 text-slate-600 antialiased">
+    <slot />
+  </body>
+</html>

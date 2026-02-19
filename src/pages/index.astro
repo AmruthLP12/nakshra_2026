@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import Trust from '../components/Trust.astro';
+import Services from '../components/Services.astro';
+import Projects from '../components/Projects.astro';
+import WhyNakshara from '../components/WhyNakshara.astro';
+import Footer from '../components/Footer.astro';
+---
+<BaseLayout
+  title="Nakshara – Smart Systems. Stellar Results."
+  description="Nakshara builds intelligent, scalable AI and SaaS systems that empower businesses to innovate, automate, and grow with confidence."
+>
+  <Navbar />
+  <main>
+    <Hero />
+    <Trust />
+
+    <!-- Services Teaser -->
+    <Services />
+
+    <!-- Projects Teaser -->
+    <Projects />
+
+    <!-- Why Choose -->
+    <WhyNakshara />
+
+    <!-- Home CTA Banner -->
+    <section class="bg-indigo-600 py-16">
+      <div class="max-w-7xl mx-auto px-6 text-center">
+        <h2 class="text-3xl font-semibold text-white mb-4">Ready to Build Smarter Systems?</h2>
+        <p class="text-indigo-100 mb-8 max-w-xl mx-auto leading-relaxed">
+          Join enterprises worldwide who trust Nakshara to architect intelligent, scalable technology solutions.
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+          <a href="/contact" class="px-6 py-3 bg-white text-indigo-700 font-semibold rounded-xl hover:bg-indigo-50 transition-all shadow-sm">
+            Start a Project
+          </a>
+          <a href="/about" class="px-6 py-3 border border-indigo-400/60 text-white font-semibold rounded-xl hover:bg-indigo-700 transition-all">
+            Learn About Us
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

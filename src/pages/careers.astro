@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import PageHero from '../components/PageHero.astro';
+import Careers from '../components/Careers.astro';
+import Footer from '../components/Footer.astro';
+---
+<BaseLayout
+  title="Careers – Nakshara"
+  description="Join Nakshara at the intersection of innovation and impact. Explore our open roles in AI, engineering, and product design."
+>
+  <Navbar />
+  <main>
+    <PageHero
+      title="Build the Future"
+      subtitle="We're looking for craftsmen and innovators who are excited by hard problems and world-class architecture."
+      breadcrumb="Careers"
+    />
+    <Careers />
+
+    <!-- Recruitment process -->
+    <section class="bg-slate-50 py-16 border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-12 fade-in">
+          <h2 class="text-2xl font-semibold text-slate-900 mb-2">Our Process</h2>
+          <p class="text-slate-500 text-sm">Transparent, efficient, and respectful of your time.</p>
+        </div>
+        <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-6 fade-in">
+          {[
+            { step: '01', title: 'Intro Chat', desc: 'A quick sync to talk about your craft and our goals.' },
+            { step: '02', title: 'Deep Dive', desc: 'Technical discussion or case study review.' },
+            { step: '03', title: 'Pairing', desc: 'Work with the team on a real-world problem.' },
+            { step: '04', title: 'Offer', desc: 'Clear terms, equity, and a place to thrive.' }
+          ].map((item) => (
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+              <div class="text-indigo-600 font-bold text-xl mb-2">{item.step}</div>
+              <h3 class="font-semibold text-slate-800 mb-1">{item.title}</h3>
+              <p class="text-xs text-slate-500 leading-relaxed">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

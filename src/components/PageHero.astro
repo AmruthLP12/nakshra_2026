@@ -1,0 +1,28 @@
+---
+// Reusable inner-page hero banner
+export interface Props {
+  title: string;
+  subtitle?: string;
+  breadcrumb?: string;
+}
+
+const { title, subtitle, breadcrumb } = Astro.props;
+---
+<section class="bg-gradient-to-br from-slate-900 to-indigo-900 py-16">
+  <div class="max-w-7xl mx-auto px-6">
+    {breadcrumb && (
+      <div class="flex items-center gap-2 text-slate-400 text-sm mb-4">
+        <a href="/" class="hover:text-white transition-colors">Home</a>
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+        </svg>
+        <span class="text-slate-300">{breadcrumb}</span>
+      </div>
+    )}
+    <h1 class="text-4xl font-bold text-white tracking-tight mb-3">{title}</h1>
+    {subtitle && <p class="text-slate-300 text-lg max-w-2xl leading-relaxed">{subtitle}</p>}
+
+    <!-- Decorative amber accent -->
+    <div class="mt-6 w-12 h-1 bg-amber-400 rounded-full"></div>
+  </div>
+</section>

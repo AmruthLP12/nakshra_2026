@@ -1,0 +1,84 @@
+---
+// Projects / Case Studies Section
+const projects = [
+  {
+    industry: 'Healthcare',
+    title: 'AI-Powered Diagnostic Platform',
+    summary: 'Built a predictive diagnostic system using machine learning to assist clinicians with real-time patient risk assessment.',
+    stack: ['Python', 'TensorFlow', 'FastAPI', 'React'],
+    impact: '40% Faster Diagnosis',
+  },
+  {
+    industry: 'FinTech',
+    title: 'Automated Compliance Engine',
+    summary: 'Developed an intelligent compliance monitoring SaaS platform for financial institutions to automate regulatory workflows.',
+    stack: ['Node.js', 'PostgreSQL', 'AWS', 'Docker'],
+    impact: '60% Cost Reduction',
+  },
+  {
+    industry: 'Logistics',
+    title: 'Smart Supply Chain Optimizer',
+    summary: 'Designed and deployed an ERP-integrated AI system to optimize inventory forecasting and reduce supply chain delays.',
+    stack: ['Python', 'Kafka', 'Kubernetes', 'Vue.js'],
+    impact: '35% Efficiency Boost',
+  },
+  {
+    industry: 'Retail',
+    title: 'Personalized Commerce Engine',
+    summary: 'Built an AI-driven recommendation engine and SaaS dashboard to personalize product discovery at scale.',
+    stack: ['ML Pipeline', 'GraphQL', 'Next.js', 'GCP'],
+    impact: '2.5× Conversion Rate',
+  },
+];
+---
+<section id="projects" class="bg-white py-20">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-14 fade-in">
+      <span class="inline-block text-indigo-600 text-sm font-semibold uppercase tracking-widest mb-3">Case Studies</span>
+      <h2 class="text-3xl font-semibold text-slate-900">Our Work in Action</h2>
+      <p class="text-slate-500 mt-3 max-w-xl mx-auto">Proven results across industries — built with precision, scaled for the real world.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8">
+      {projects.map((p, i) => (
+        <div class={`fade-in fade-in-delay-${(i % 2) + 1} group bg-white border border-slate-200 rounded-xl shadow-sm p-6 hover:shadow-md transition-shadow`}>
+          <!-- Industry badge -->
+          <div class="mb-4">
+            <span class="inline-block bg-amber-400 text-slate-900 text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wide">
+              {p.industry}
+            </span>
+          </div>
+
+          <h3 class="text-xl font-semibold text-slate-900 mb-2">{p.title}</h3>
+          <p class="text-slate-600 text-sm leading-relaxed mb-5">{p.summary}</p>
+
+          <!-- Tech stack -->
+          <div class="flex flex-wrap gap-2 mb-5">
+            {p.stack.map(tech => (
+              <span class="px-2.5 py-1 bg-slate-100 text-slate-600 text-xs font-medium rounded-lg border border-slate-200">
+                {tech}
+              </span>
+            ))}
+          </div>
+
+          <!-- Impact metric -->
+          <div class="flex items-center gap-2 pt-4 border-t border-slate-100">
+            <svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+            </svg>
+            <span class="text-sm font-bold text-indigo-700">{p.impact}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="text-center mt-10 fade-in">
+      <a href="/contact" class="inline-flex items-center gap-2 px-6 py-3 border border-slate-300 text-slate-700 hover:bg-slate-100 font-semibold rounded-xl transition-all">
+        View Full Case Studies
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
