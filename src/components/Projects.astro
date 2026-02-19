@@ -7,6 +7,8 @@ const projects = [
     summary: 'Built a predictive diagnostic system using machine learning to assist clinicians with real-time patient risk assessment.',
     stack: ['Python', 'TensorFlow', 'FastAPI', 'React'],
     impact: '40% Faster Diagnosis',
+    image: '/projects/healthcare.png',
+    demoLink: '#',
   },
   {
     industry: 'FinTech',
@@ -14,6 +16,8 @@ const projects = [
     summary: 'Developed an intelligent compliance monitoring SaaS platform for financial institutions to automate regulatory workflows.',
     stack: ['Node.js', 'PostgreSQL', 'AWS', 'Docker'],
     impact: '60% Cost Reduction',
+    image: '/projects/fintech.png',
+    demoLink: '#',
   },
   {
     industry: 'Logistics',
@@ -21,6 +25,8 @@ const projects = [
     summary: 'Designed and deployed an ERP-integrated AI system to optimize inventory forecasting and reduce supply chain delays.',
     stack: ['Python', 'Kafka', 'Kubernetes', 'Vue.js'],
     impact: '35% Efficiency Boost',
+    image: '/projects/healthcare.png', // Placeholder since it failed
+    demoLink: '#',
   },
   {
     industry: 'Retail',
@@ -28,6 +34,8 @@ const projects = [
     summary: 'Built an AI-driven recommendation engine and SaaS dashboard to personalize product discovery at scale.',
     stack: ['ML Pipeline', 'GraphQL', 'Next.js', 'GCP'],
     impact: '2.5× Conversion Rate',
+    image: '/projects/retail.png',
+    demoLink: '#',
   },
 ];
 ---
@@ -35,48 +43,78 @@ const projects = [
   <div class="max-w-7xl mx-auto px-6">
     <div class="text-center mb-14 fade-in">
       <span class="inline-block text-indigo-600 text-sm font-semibold uppercase tracking-widest mb-3">Case Studies</span>
-      <h2 class="text-3xl font-semibold text-slate-900">Our Work in Action</h2>
-      <p class="text-slate-500 mt-3 max-w-xl mx-auto">Proven results across industries — built with precision, scaled for the real world.</p>
+      <h2 class="text-4xl font-bold text-slate-900 tracking-tight">Our Work in Action</h2>
+      <p class="text-slate-500 mt-4 max-w-2xl mx-auto text-lg leading-relaxed">
+        Proven results across industries — built with precision, scaled for the real world.
+      </p>
     </div>
 
-    <div class="grid md:grid-cols-2 gap-8">
+    <div class="grid md:grid-cols-2 gap-10">
       {projects.map((p, i) => (
-        <div class={`fade-in fade-in-delay-${(i % 2) + 1} group bg-white border border-slate-200 rounded-xl shadow-sm p-6 hover:shadow-md transition-shadow`}>
-          <!-- Industry badge -->
-          <div class="mb-4">
-            <span class="inline-block bg-amber-400 text-slate-900 text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wide">
-              {p.industry}
-            </span>
-          </div>
-
-          <h3 class="text-xl font-semibold text-slate-900 mb-2">{p.title}</h3>
-          <p class="text-slate-600 text-sm leading-relaxed mb-5">{p.summary}</p>
-
-          <!-- Tech stack -->
-          <div class="flex flex-wrap gap-2 mb-5">
-            {p.stack.map(tech => (
-              <span class="px-2.5 py-1 bg-slate-100 text-slate-600 text-xs font-medium rounded-lg border border-slate-200">
-                {tech}
+        <div class={`fade-in fade-in-delay-${(i % 2) + 1} group bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1`}>
+          <!-- Image Section -->
+          <div class="relative h-64 overflow-hidden">
+            <img 
+              src={p.image} 
+              alt={p.title} 
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent"></div>
+            <div class="absolute bottom-4 left-4">
+              <span class="inline-block bg-amber-400 text-slate-900 text-[10px] font-black px-2.5 py-1 rounded-full uppercase tracking-wider shadow-sm">
+                {p.industry}
               </span>
-            ))}
+            </div>
           </div>
 
-          <!-- Impact metric -->
-          <div class="flex items-center gap-2 pt-4 border-t border-slate-100">
-            <svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
-            </svg>
-            <span class="text-sm font-bold text-indigo-700">{p.impact}</span>
+          <!-- Content Section -->
+          <div class="p-8">
+            <h3 class="text-2xl font-bold text-slate-900 mb-3 group-hover:text-indigo-600 transition-colors">{p.title}</h3>
+            <p class="text-slate-600 text-base leading-relaxed mb-6 line-clamp-2">{p.summary}</p>
+
+            <!-- Tech stack -->
+            <div class="flex flex-wrap gap-2 mb-8">
+              {p.stack.map(tech => (
+                <span class="px-3 py-1 bg-slate-50 text-slate-500 text-xs font-semibold rounded-full border border-slate-100 hover:border-indigo-200 hover:bg-slate-100 transition-colors">
+                  {tech}
+                </span>
+              ))}
+            </div>
+
+            <div class="flex items-center justify-between pt-6 border-t border-slate-100">
+              <!-- Impact metric -->
+              <div class="flex items-center gap-2">
+                <div class="p-1.5 bg-indigo-50 rounded-lg">
+                  <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Project Impact</div>
+                  <div class="text-base font-bold text-slate-900">{p.impact}</div>
+                </div>
+              </div>
+
+              <!-- Action Links -->
+              <div class="flex gap-3">
+                 <a href={p.demoLink} class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold rounded-xl transition-all shadow-md hover:shadow-indigo-200/50 flex items-center gap-2">
+                  Live Demo
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       ))}
     </div>
 
-    <div class="text-center mt-10 fade-in">
-      <a href="/contact" class="inline-flex items-center gap-2 px-6 py-3 border border-slate-300 text-slate-700 hover:bg-slate-100 font-semibold rounded-xl transition-all">
-        View Full Case Studies
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+    <div class="text-center mt-16 fade-in">
+      <a href="/contact" class="inline-flex items-center gap-3 px-8 py-4 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-2xl transition-all shadow-lg hover:shadow-slate-200/50">
+        Start Your Next Project
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
         </svg>
       </a>
     </div>
