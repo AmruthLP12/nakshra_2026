@@ -1,0 +1,370 @@
+---
+import { BLOG_BASE_URL } from "../lib/config";
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { ArrowRight, Zap, ExternalLink, Mail, Send } from "@lucide/astro"
+
+type BlogPost = {
+  id: string;
+  slug: string;
+  data: {
+    title: string;
+    description: string;
+    pubDate: string;
+    category?: string;
+    tags?: string[];
+    author: {
+      collection: string;
+      id: string;
+    };
+  };
+};
+
+let posts: BlogPost[] = [];
+let fetchError = false;
+
+try {
+  const response = await fetch(`${BLOG_BASE_URL}/feed.json`);
+  if (response.ok) {
+    console.log("Blog posts fetched successfully");
+    posts = await response.json();
+  } else {
+    console.error(`Failed to fetch blog posts: ${response.status}`);
+    fetchError = true;
+  }
+} catch (error) {
+  console.error("Error fetching blog posts:", error);
+  fetchError = true;
+}
+
+const authorPosts = posts
+  .filter((post) => post.data?.author?.id === "nakshara")
+  .sort((a, b) => new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime());
+
+const featuredPost = authorPosts[0];
+const remainingPosts = authorPosts.slice(1, 7);
+---
+
+<BaseLayout title="Blog | Nakshara" description="Latest articles and insights on web development, AI, and enterprise systems.">
+  <Navbar />
+  <main class="min-h-screen relative overflow-hidden bg-white">
+    
+    <!-- Dynamic Star Background -->
+    <div class="fixed inset-0 pointer-events-none z-0">
+        <div class="stars-container">
+            {[...Array(20)].map((_, i) => (
+                <div class="star" style={`left: ${Math.random() * 100}%; top: ${Math.random() * 100}%; animation-delay: ${Math.random() * 5}s; transform: scale(${0.5 + Math.random()})`}></div>
+            ))}
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-16 overflow-hidden flex items-center justify-center">
+        <!-- Background layers -->
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,#6B5CFF18_0%,transparent_60%),radial-gradient(ellipse_at_bottom_left,#F4C97A12_0%,transparent_60%)] pointer-events-none" />
+
+        <!-- Grid pattern overlay -->
+        <div class="absolute inset-0 pointer-events-none opacity-[0.025]"
+            style="background-image: linear-gradient(#0A1324 1px, transparent 1px), linear-gradient(90deg, #0A1324 1px, transparent 1px); background-size: 60px 60px;" />
+
+        <!-- Orbs -->
+        <div class="absolute top-16 right-0 w-125 h-125 rounded-full pointer-events-none"
+            style="background: radial-gradient(circle, #6B5CFF22 0%, transparent 70%); animation: floatOrb 8s ease-in-out infinite;" />
+        <div class="absolute -bottom-10 -left-10 w-100 h-100 rounded-full pointer-events-none"
+            style="background: radial-gradient(circle, #F4C97A18 0%, transparent 70%); animation: floatOrb 10s ease-in-out infinite reverse;" />
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="text-center hero-fade-in max-w-5xl mx-auto">
+                <!-- Badge -->
+                <div class="inline-flex items-center gap-2 mb-8 px-4 py-2 rounded-full border border-indigo-100 bg-indigo-50/50 backdrop-blur-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+                    <p class="text-sm font-medium text-indigo-600 tracking-wide">Stellar Engineering Journal</p>
+                </div>
+
+                <!-- Headline -->
+                <h1 class="text-5xl sm:text-6xl lg:text-[80px] font-black text-slate-900 mb-6 leading-[1.05] tracking-tight">
+                    The<br/>
+                    <span class="relative inline-block">
+                        <span class="bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 via-indigo-500 to-amber-500">
+                            Insights
+                        </span>
+                        <!-- Underline glow -->
+                        <span class="absolute -bottom-1 left-0 w-full h-px opacity-40 bg-gradient-to-r from-indigo-600 to-amber-400" />
+                    </span>
+                </h1>
+ 
+                <!-- Subtext -->
+                <p class="text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed font-light">
+                    Deep dives into AI integration, enterprise architecture, and building <strong class="text-slate-900 font-medium">high-performance</strong> digital products.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Post Section -->
+    {featuredPost && (
+    <section class="relative py-12 px-4 sm:px-6 lg:px-8 z-10">
+        <div class="max-w-7xl mx-auto">
+            <a href={`${BLOG_BASE_URL}/blog/${featuredPost.slug}`} target="_blank" class="group block relative overflow-hidden rounded-[2.5rem] border border-[#E5E7EB] bg-white transition-all duration-500 hover:shadow-2xl hover:border-transparent">
+                <!-- Hover background fill -->
+                <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
+                    style={`background: radial-gradient(circle at 70% 30%, rgba(79, 70, 229, 0.05) 0%, transparent 70%), radial-gradient(circle at 10% 70%, rgba(251, 191, 36, 0.03) 0%, transparent 50%)`} />
+                
+                <div class="relative grid md:grid-cols-2 gap-0 overflow-hidden min-h-[500px]">
+                    <div class="relative overflow-hidden bg-slate-900">
+                        <div class="absolute inset-0 bg-gradient-to-br from-indigo-600/20 to-transparent opacity-40"></div>
+                        <div class="absolute inset-0 flex items-center justify-center p-12">
+                            <div class="text-center space-y-6">
+                                <Zap class="h-16 w-16 text-amber-400 mx-auto animate-pulse" />
+                                <div class="px-6 py-2 rounded-full border border-white/20 bg-white/5 backdrop-blur-md inline-block">
+                                    <p class="text-white text-sm font-bold tracking-widest uppercase">Featured Article</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="p-8 md:p-16 flex flex-col justify-center space-y-8 bg-white relative">
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-3">
+                                <span class="px-4 py-1.5 bg-indigo-50 text-indigo-600 text-xs font-black rounded-lg tracking-widest uppercase">
+                                    {featuredPost.data.category || 'Architecture'}
+                                </span>
+                                <span class="text-sm text-slate-500 font-medium italic">
+                                    {new Date(featuredPost.data.pubDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+                                </span>
+                            </div>
+                            <h2 class="text-4xl md:text-5xl font-black text-slate-900 leading-tight group-hover:text-indigo-600 transition-colors duration-300">
+                                {featuredPost.data.title}
+                            </h2>
+                            <p class="text-lg text-slate-600 font-light leading-relaxed max-w-xl">
+                                {featuredPost.data.description}
+                            </p>
+                        </div>
+                        
+                        <div class="pt-8 border-t border-slate-100 flex items-center justify-between">
+                            <div class="flex gap-3">
+                                {featuredPost.data.tags?.slice(0, 3).map(tag => (
+                                    <span class="text-xs font-bold text-indigo-600/60 bg-indigo-50 px-3 py-1 rounded-md">#{tag}</span>
+                                ))}
+                            </div>
+                            <div class="flex items-center gap-2 font-black text-indigo-600 group-hover:translate-x-2 transition-transform duration-300">
+                                READ STORY <ArrowRight class="h-5 w-5" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </section>
+    )}
+
+    <!-- Blog Posts -->
+    <section class="relative py-24 sm:py-32 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="flex items-center justify-between mb-16">
+                <div>
+                    <div class="inline-flex items-center gap-2 mb-4 px-4 py-1.5 rounded-full border border-indigo-100 bg-indigo-50/50">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+                        <span class="text-xs font-semibold text-indigo-600 tracking-widest uppercase">Latest Updates</span>
+                    </div>
+                    <h2 class="text-4xl font-black text-slate-900 tracking-tight">Recent Posts</h2>
+                </div>
+                <a href={BLOG_BASE_URL} target="_blank" class="group flex items-center gap-2 text-sm font-bold text-indigo-600">
+                    View all on Techno Drishti
+                    <ArrowRight class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {remainingPosts.length > 0 ? (
+                    remainingPosts.map((post, index) => (
+                        <a href={`${BLOG_BASE_URL}/blog/${post.slug}`} target="_blank"
+                           class="group relative bg-white rounded-3xl border border-slate-200 p-8 hover:border-transparent hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 flex flex-col gap-5">
+                            
+                            <!-- Border glow on hover -->
+                            <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-indigo-600 to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-500 rounded-full"></div>
+
+                            <div class="flex items-center justify-between">
+                                <span class="px-3 py-1 bg-slate-50 text-slate-500 text-[10px] font-bold rounded-lg tracking-wider uppercase group-hover:bg-indigo-50 group-hover:text-indigo-600 transition-colors">
+                                    {post.data.category || 'Tech'}
+                                </span>
+                                <span class="text-[10px] text-slate-500 font-semibold">
+                                    {new Date(post.data.pubDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                                </span>
+                            </div>
+
+                            <div class="space-y-3 flex-1">
+                                <h3 class="font-black text-slate-900 text-xl leading-tight group-hover:text-indigo-600 transition-colors">
+                                    {post.data.title}
+                                </h3>
+                                <p class="text-sm text-slate-600 leading-relaxed font-light line-clamp-3">
+                                    {post.data.description}
+                                </p>
+                            </div>
+
+                            <div class="pt-6 border-t border-slate-50 flex items-center justify-between">
+                                <div class="flex gap-2">
+                                    {post.data.tags?.slice(0, 2).map((tag) => (
+                                        <span class="text-[10px] font-bold text-indigo-600/50 uppercase tracking-tighter">#{tag}</span>
+                                    ))}
+                                </div>
+                                <div class="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition-all transform group-hover:rotate-[-45deg]">
+                                    <ArrowRight class="h-4 w-4" />
+                                </div>
+                            </div>
+                        </a>
+                    ))
+                ) : (
+                    <div class="col-span-full py-20 text-center bg-white/50 border border-dashed border-[#E5E7EB] rounded-[3rem]">
+                        <Zap class="h-16 w-16 text-[#6B5CFF]/20 mx-auto mb-6" />
+                        <h3 class="text-2xl font-black text-[#0A1324] mb-3">Expanding our Galaxy</h3>
+                        <p class="text-[#64748B] mb-10 font-light max-w-sm mx-auto">New technological insights are being prepared. Check back soon for regular updates.</p>
+                        <a href={BLOG_BASE_URL} target="_blank"
+                           class="inline-flex items-center gap-3 px-8 py-4 bg-[#0A1324] text-white rounded-2xl font-bold text-sm hover:scale-105 transition-all shadow-xl shadow-[#0A1324]/20">
+                            Explore Blog Feed <ExternalLink class="h-4 w-4" />
+                        </a>
+                    </div>
+                )}
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter / Subscribe Section -->
+    <section class="relative py-24 sm:py-32 px-4 z-10 overflow-hidden">
+        <div class="max-w-5xl mx-auto relative rounded-[3rem] p-1 shadow-2xl overflow-hidden" 
+             style="background: linear-gradient(135deg, #4f46e5, #fbbf24);">
+            <div class="bg-white rounded-[2.9rem] p-12 md:p-20 relative overflow-hidden">
+                <!-- Inner grid texture -->
+                <div class="absolute inset-0 opacity-[0.03] pointer-events-none"
+                    style="background-image: radial-gradient(#0f172a 1px, transparent 1px); background-size: 20px 20px;"></div>
+                
+                <div class="relative z-10 flex flex-col md:flex-row items-center gap-12">
+                    <div class="flex-1 text-center md:text-left space-y-6">
+                        <div class="inline-flex p-3 rounded-2xl bg-indigo-50 text-indigo-600">
+                            <Mail class="h-6 w-6" />
+                        </div>
+                        <h2 class="text-4xl font-black text-slate-900 tracking-tight">Stay ahead of the <span class="text-indigo-600">Curve</span>.</h2>
+                        <p class="text-slate-600 text-lg font-light leading-relaxed">
+                            Subscribe to get the latest insights on AI, SaaS architectural patterns, and engineering excellence delivered directly to your inbox.
+                        </p>
+                    </div>
+                    
+                    <div class="w-full md:w-auto min-w-[320px]">
+                        <form class="flex flex-col gap-4">
+                            <div class="relative group">
+                                <Mail class="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-500 group-focus-within:text-indigo-600 transition-colors" />
+                                <input 
+                                    type="email" 
+                                    placeholder="Enter your email" 
+                                    class="w-full pl-12 pr-4 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-600 transition-all"
+                                />
+                            </div>
+                            <button class="w-full py-4 bg-slate-900 text-white rounded-2xl font-bold flex items-center justify-center gap-2 hover:bg-slate-800 transition-all group active:scale-[0.98]">
+                                Subscribe Now
+                                <Send class="h-4 w-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                            </button>
+                            <p class="text-[10px] text-center text-slate-500 font-medium opacity-60 uppercase tracking-widest">No junk. only pure high-signal content.</p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bottom CTA Section -->
+    <section class="relative py-24 sm:py-32 overflow-hidden mx-4 sm:mx-6 lg:mx-8 mb-12 rounded-3xl z-10"
+      style="background: linear-gradient(135deg, #0A1324 0%, #1a1060 50%, #0A1324 100%)">
+
+      <!-- Grid texture -->
+      <div class="absolute inset-0 rounded-3xl pointer-events-none opacity-[0.04]"
+        style="background-image: linear-gradient(white 1px, transparent 1px), linear-gradient(90deg, white 1px, transparent 1px); background-size: 40px 40px;" />
+
+      <!-- Glow orbs -->
+      <div class="absolute top-0 left-1/3 w-80 h-80 rounded-full pointer-events-none"
+        style="background: radial-gradient(circle, rgba(79, 70, 229, 0.15) 0%, transparent 65%)" />
+      <div class="absolute bottom-0 right-1/3 w-64 h-64 rounded-full pointer-events-none"
+        style="background: radial-gradient(circle, rgba(251, 191, 36, 0.1) 0%, transparent 65%)" />
+
+      <!-- Gold top accent line -->
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-1/4 h-px"
+        style="background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.5), transparent)" />
+
+      <div class="relative max-w-3xl mx-auto px-4 sm:px-6 text-center">
+        <div class="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full border border-white/15 bg-white/8">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#F4C97A] animate-pulse" />
+          <span class="text-xs font-semibold text-white/70 tracking-widest uppercase">Expert Perspective</span>
+        </div>
+
+        <h2 class="text-4xl sm:text-5xl font-black text-white mb-5 tracking-tight leading-[1.05]">
+          Ready to Deep Dive
+          <span class="block bg-clip-text text-transparent"
+            style="background-image: linear-gradient(135deg, #fbbf24, #fcd34d, #fbbf24)">
+            Into All Content?
+          </span>
+        </h2>
+
+        <p class="text-lg text-white/60 mb-10 max-w-lg mx-auto font-light leading-relaxed">
+          Access the full archive of hundreds of articles on my primary publishing platform Nakshara blog.
+        </p>
+
+        <a href={`${BLOG_BASE_URL}/author/nakshara`}
+            target="_blank"
+            class="group inline-flex items-center gap-2.5 font-bold px-8 py-4 rounded-xl text-slate-900 text-sm transition-all duration-300 hover:scale-105 active:scale-95 relative overflow-hidden"
+            style="background: linear-gradient(135deg, #fbbf24, #f59e0b); box-shadow: 0 8px 30px rgba(251, 191, 36, 0.3)">
+            <span>Explore Full Archive</span>
+            <ArrowRight class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+            <span class="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+        </a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .hero-fade-in {
+    opacity: 0;
+    transform: translateY(32px);
+    animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes floatOrb {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50%       { transform: translateY(-20px) scale(1.05); }
+  }
+
+  /* Stars Animation */
+  .stars-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+  }
+
+  .star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: #4f46e5;
+    border-radius: 50%;
+    opacity: 0;
+    box-shadow: 0 0 10px rgba(79, 70, 229, 0.4);
+    animation: starPulse 5s infinite;
+  }
+
+  @keyframes starPulse {
+    0%, 100% { opacity: 0; transform: scale(0.5); }
+    50% { opacity: 0.4; transform: scale(1.2); }
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>
