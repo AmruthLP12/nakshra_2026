@@ -2,12 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
 import PageHero from '../components/PageHero.astro';
-import Projects from '../components/Projects.astro';
+import ProjectsSection from '../components/Projects.astro';
 import Footer from '../components/Footer.astro';
 ---
 <BaseLayout
   title="Projects – Nakshara"
-  description="Case studies from Nakshara's work across healthcare, fintech, logistics, and retail industries."
+  description="Case studies from Nakshara's work across web development, dedicated software, fintech, and logistics industries."
 >
   <Navbar />
   <main>
@@ -16,7 +16,7 @@ import Footer from '../components/Footer.astro';
       subtitle="Real-world solutions, measurable results. We build systems that perform where it counts."
       breadcrumb="Projects"
     />
-    <Projects />
+    <ProjectsSection />
 
     <!-- Industries -->
     <section class="bg-slate-100 py-14">
@@ -26,7 +26,7 @@ import Footer from '../components/Footer.astro';
           <p class="text-slate-500 text-sm">Deep expertise across high-stakes verticals.</p>
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4 fade-in">
-          {['Healthcare', 'FinTech', 'Logistics', 'Retail', 'EdTech', 'Manufacturing'].map((ind) => (
+          {['Web Apps', 'FinTech', 'Logistics', 'SaaS', 'EdTech', 'Small Business'].map((ind) => (
             <div class="bg-white border border-slate-200 rounded-xl px-3 py-4 text-center">
               <div class="w-2 h-2 bg-amber-400 rounded-full mx-auto mb-2"></div>
               <div class="text-sm font-semibold text-slate-700">{ind}</div>
