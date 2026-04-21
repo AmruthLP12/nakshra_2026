@@ -106,7 +106,7 @@ const remainingPosts = authorPosts.slice(1, 7);
     {featuredPost && (
     <section class="relative py-12 px-4 sm:px-6 lg:px-8 z-10">
         <div class="max-w-7xl mx-auto">
-            <a href={`${BLOG_BASE_URL}/blog/${featuredPost.slug}`} target="_blank" class="group block relative overflow-hidden rounded-[2.5rem] border border-[#E5E7EB] bg-white transition-all duration-500 hover:shadow-2xl hover:border-transparent">
+            <a href={`${BLOG_BASE_URL}/blog/${featuredPost.id}`} target="_blank" class="group block relative overflow-hidden rounded-[2.5rem] border border-[#E5E7EB] bg-white transition-all duration-500 hover:shadow-2xl hover:border-transparent">
                 <!-- Hover background fill -->
                 <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
                     style={`background: radial-gradient(circle at 70% 30%, rgba(79, 70, 229, 0.05) 0%, transparent 70%), radial-gradient(circle at 10% 70%, rgba(251, 191, 36, 0.03) 0%, transparent 50%)`} />
@@ -179,7 +179,7 @@ const remainingPosts = authorPosts.slice(1, 7);
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {remainingPosts.length > 0 ? (
                     remainingPosts.map((post, index) => (
-                        <a href={`${BLOG_BASE_URL}/blog/${post.slug}`} target="_blank"
+                        <a href={`${BLOG_BASE_URL}/blog/${post.id}`} target="_blank"
                            class="group relative bg-white rounded-3xl border border-slate-200 p-8 hover:border-transparent hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 flex flex-col gap-5">
                             
                             <!-- Border glow on hover -->
