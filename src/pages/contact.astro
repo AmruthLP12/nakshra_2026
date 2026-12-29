@@ -6,8 +6,8 @@ import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
 ---
 <BaseLayout
-  title="Contact Us – Nakshara"
-  description="Get in touch with Nakshara to builder smarter, more scalable AI and enterprise digital systems."
+  title="Contact Nakshara | Start Your Software Project"
+  description="Tell Nakshara about your website or software project. Email, call or send the form. Based in Bengaluru, India, and working remotely worldwide."
 >
   <Navbar />
   <main>
@@ -18,22 +18,16 @@ import Footer from '../components/Footer.astro';
     />
     <Contact />
 
-    <!-- FAQ Teaser or map placeholder -->
-    <section class="bg-white py-16 border-t border-slate-100">
+    <section class="bg-white py-20">
       <div class="max-w-7xl mx-auto px-6">
-        <div class="grid md:grid-cols-3 gap-8">
-          <div class="fade-in">
-            <h3 class="font-bold text-slate-800 mb-2">Global Support</h3>
-            <p class="text-sm text-slate-500">We operate as a global-first team, supporting clients across all time zones.</p>
-          </div>
-          <div class="fade-in fade-in-delay-1">
-            <h3 class="font-bold text-slate-800 mb-2">Fast Response</h3>
-            <p class="text-sm text-slate-500">Typical response time for new inquiries is less than 24 business hours.</p>
-          </div>
-          <div class="fade-in fade-in-delay-2">
-            <h3 class="font-bold text-slate-800 mb-2">Office Hours</h3>
-            <p class="text-sm text-slate-500">10:00 AM – 7:00 PM IST (Monday to Friday)</p>
-          </div>
+        <h2 class="sr-only">Working with us</h2>
+        <div class="swiss-grid tint md:grid-cols-3 border border-black">
+          {[['Global Support', 'We operate as a global-first team, supporting clients across all time zones.'], ['Fast Response', 'Typical response time for new inquiries is less than 24 business hours.'], ['Office Hours', '10:00 AM – 7:00 PM IST (Monday to Friday)']].map(([name, text]) => (
+            <div class="p-6">
+              <h3 class="text-xl font-bold tracking-tight mb-3">{name}</h3>
+              <p class="text-sm leading-[1.6]">{text}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

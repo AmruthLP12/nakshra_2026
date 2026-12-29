@@ -1,8 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-sans: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-sans: -apple-system, 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif;
 }
 
 @layer base {
@@ -32,4 +31,54 @@
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+.swiss-grid { display: grid; gap: 1px; background: #000; }
+.swiss-grid > * { background: #fff; }
+
+/* 3D effects: CSS only, transform-only animation */
+.swiss .swiss-grid > *, .swiss .project-card { transition: transform .25s, box-shadow .25s; }
+.swiss .swiss-grid:not(.tilt) > *:hover, .swiss .project-card:hover {
+  position: relative; z-index: 1;
+  transform: translate(-8px, -8px);
+  box-shadow: 1px 1px #000, 2px 2px #000, 3px 3px #000, 4px 4px #000, 5px 5px #000, 6px 6px #000, 7px 7px #000, 8px 8px #000;
+}
+.swiss .par { translate: calc(var(--mx, 0) * var(--d)) calc(var(--my, 0) * var(--d)); transition: translate .2s ease-out; }
+.swiss .tilt {
+  transform: perspective(900px) rotateY(calc(-8deg + var(--mx, 0) * 9deg)) rotateX(calc(2deg - var(--my, 0) * 7deg));
+  transition: transform .2s ease-out; box-shadow: 14px 14px 0 #000;
+}
+.swiss .project-card:hover {
+  transform: perspective(700px) translate(-8px, -8px) rotateY(calc(var(--cx, 0) * 12deg)) rotateX(calc(var(--cy, 0) * -12deg));
+}
+.swiss .project-card img { transition: scale .25s; }
+.swiss .project-card:hover img { scale: 1.04; }
+.swiss .tint > :nth-child(6n+1) { background: #e0e7ff; }
+.swiss .tint > :nth-child(6n+2) { background: #fef3c7; }
+.swiss .tint > :nth-child(6n+3) { background: #ffe4e0; }
+.swiss .tint > :nth-child(6n+4) { background: #d1fae5; }
+.swiss .tint > :nth-child(6n+5) { background: #dbeafe; }
+.swiss .tint > :nth-child(6n)   { background: #f3e8ff; }
+.swiss .tilt.tint > :nth-child(-n+2) { background: #fff; }
+
+.cube { width: 140px; height: 140px; position: relative; transform-style: preserve-3d; animation: cube-spin 18s linear infinite; }
+.cube i { position: absolute; inset: 0; border: 2px solid #000; }
+.cube i { background: rgb(79 70 229 / .18); }
+.cube i:nth-child(n+3) { background: rgb(251 191 36 / .35); }
+.cube i:nth-child(n+5) { background: rgb(255 90 60 / .35); }
+.cube i:nth-child(1) { transform: translateZ(70px); }
+.cube i:nth-child(2) { transform: rotateY(180deg) translateZ(70px); }
+.cube i:nth-child(3) { transform: rotateY(90deg) translateZ(70px); }
+.cube i:nth-child(4) { transform: rotateY(-90deg) translateZ(70px); }
+.cube i:nth-child(5) { transform: rotateX(90deg) translateZ(70px); }
+.cube i:nth-child(6) { transform: rotateX(-90deg) translateZ(70px); }
+@keyframes cube-spin {
+  from { transform: rotateX(-24deg) rotateY(0); }
+  to   { transform: rotateX(-24deg) rotateY(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cube { animation: none; }
+  .cube { transform: rotateX(-24deg) rotateY(35deg); }
+  .swiss .swiss-grid > *, .swiss .project-card { transition: none; }
 }

@@ -33,20 +33,20 @@ const features = [
   },
 ];
 ---
-<section class="bg-gray-50 py-20">
+<section class="bg-white py-24">
   <div class="max-w-7xl mx-auto px-6">
-    <div class="text-center mb-14 fade-in">
-      <span class="inline-block text-indigo-600 text-sm font-semibold uppercase tracking-widest mb-3">Our Advantages</span>
-      <h2 class="text-3xl font-semibold text-slate-900">Why Choose Nakshara</h2>
-      <p class="text-slate-500 mt-3 max-w-xl mx-auto">Six pillars that separate good software from systems you can truly rely on.</p>
+    <div class="grid md:grid-cols-2 gap-8 border-t-2 border-black pt-6 mb-12">
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-[0.15em] mb-3">Our Advantages</p>
+        <h2 class="text-3xl md:text-5xl font-bold tracking-tight">Why Choose Nakshara</h2>
+      </div>
+      <p class="text-sm leading-[1.6] max-w-md md:pt-7">Six pillars that separate good software from systems you can truly rely on.</p>
     </div>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-      {features.map((f, i) => (
-        <div class={`fade-in fade-in-delay-${(i % 3) + 1} bg-white border border-slate-200 rounded-xl shadow-sm p-6 hover:shadow-md hover:-translate-y-0.5 transition-all`}>
-          <div class="w-11 h-11 bg-indigo-50 rounded-xl flex items-center justify-center text-indigo-600 mb-4 border border-indigo-100" set:html={f.icon}></div>
-          <h3 class="text-base font-semibold text-slate-900 mb-1.5">{f.title}</h3>
-          <p class="text-sm text-slate-500 leading-relaxed">{f.desc}</p>
+    <div class="swiss-grid tint sm:grid-cols-2 md:grid-cols-3 border border-black">
+      {features.map((f) => (
+        <div class="p-6">
+          <h3 class="text-xl font-bold tracking-tight mb-3">{f.title}</h3>
+          <p class="text-sm leading-[1.6]">{f.desc}</p>
         </div>
       ))}
     </div>

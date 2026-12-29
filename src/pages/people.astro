@@ -6,8 +6,8 @@ import People from '../components/People.astro';
 import Footer from '../components/Footer.astro';
 ---
 <BaseLayout
-  title="Our People – Nakshara"
-  description="Meet the high-caliber team of engineers, designers, and strategists behind Nakshara's intelligent enterprise systems."
+  title="Our Team: Engineers & Founders | Nakshara"
+  description="Meet the founder and engineering leadership behind Nakshara, a software company building websites, SaaS and AI systems."
 >
   <Navbar />
   <main>
@@ -18,37 +18,17 @@ import Footer from '../components/Footer.astro';
     />
     <People />
 
-    <!-- Values row or additional team info -->
-    <section class="bg-slate-50 py-16 border-t border-slate-200">
-      <div class="max-w-7xl mx-auto px-6 text-center">
-        <h2 class="text-2xl font-semibold text-slate-900 mb-8 fade-in">What Drives Us</h2>
-        <div class="grid md:grid-cols-3 gap-8 fade-in fade-in-delay-1">
-          <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-            <h3 class="font-bold text-slate-800 mb-2">Technical Excellence</h3>
-            <p class="text-sm text-slate-500">We push the boundaries of what's possible with AI and cloud architecture.</p>
-          </div>
-          <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-            <h3 class="font-bold text-slate-800 mb-2">Outcome-Centric</h3>
-            <p class="text-sm text-slate-500">Our success is measured by the real-world impact our systems deliver.</p>
-          </div>
-          <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-            <h3 class="font-bold text-slate-800 mb-2">Radical Transparency</h3>
-            <p class="text-sm text-slate-500">We maintain open lines of communication and honest architectural advice.</p>
-          </div>
+    <section class="bg-white py-20">
+      <div class="max-w-7xl mx-auto px-6">
+        <h2 class="text-3xl font-bold tracking-tight border-t-2 border-black pt-6 mb-10">What Drives Us</h2>
+        <div class="swiss-grid tint md:grid-cols-3 border border-black">
+          {[['Technical Excellence', "We push the boundaries of what's possible with AI and cloud architecture."], ['Outcome-Centric', 'Our success is measured by the real-world impact our systems deliver.'], ['Radical Transparency', 'We maintain open lines of communication and honest architectural advice.']].map(([name, text]) => (
+            <div class="p-6">
+              <h3 class="text-xl font-bold tracking-tight mb-3">{name}</h3>
+              <p class="text-sm leading-[1.6]">{text}</p>
+            </div>
+          ))}
         </div>
-      </div>
-    </section>
-
-    <!-- Join us CTA -->
-    <section class="bg-white py-14">
-      <div class="max-w-7xl mx-auto px-6 text-center fade-in">
-        <h2 class="text-2xl font-semibold text-slate-900 mb-4">Want to work with us?</h2>
-        <a href="/careers" class="inline-flex items-center gap-2 px-6 py-3 border border-slate-300 text-slate-700 hover:bg-slate-100 font-semibold rounded-xl transition-all">
-          Explore Careers
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-          </svg>
-        </a>
       </div>
     </section>
   </main>

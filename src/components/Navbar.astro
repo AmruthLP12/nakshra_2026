@@ -9,7 +9,6 @@ const links = [
   { href: '/projects', label: 'Projects' },
   { href: '/about', label: 'About' },
   { href: '/people', label: 'People' },
-  { href: '/careers', label: 'Careers' },
   { href: '/contact', label: 'Contact' },
   { href: '/blog', label: 'Blog' },
 ];
@@ -19,59 +18,37 @@ function isActive(href: string) {
   return currentPath.startsWith(href);
 }
 ---
-<header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
-  <nav class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-    <!-- Logo -->
-    <a href="/" aria-label="Nakshara Home">
-      <Logo />
-    </a>
+<header class="sticky top-0 z-50 bg-white border-b-2 border-black">
+  <nav class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-6" aria-label="Main">
+    <a href="/" aria-label="Nakshara Home"><Logo /></a>
 
-    <!-- Desktop Nav Links -->
-    <ul class="hidden md:flex items-center gap-7 text-sm font-medium">
+    <ul class="hidden lg:flex items-center gap-6 text-[11px] font-bold uppercase tracking-[0.15em]">
       {links.map(link => (
         <li>
-          <a
-            href={link.href}
-            class={`transition-colors ${isActive(link.href) ? 'text-indigo-600 font-semibold' : 'text-slate-600 hover:text-indigo-600'}`}
-          >
+          <a href={link.href} aria-current={isActive(link.href) ? 'page' : undefined}
+             class={`py-1 border-b-2 transition-colors ${isActive(link.href) ? 'border-[#4f46e5] text-[#4f46e5]' : 'border-transparent hover:border-black'}`}>
             {link.label}
           </a>
         </li>
       ))}
     </ul>
 
-    <!-- CTA + Mobile Toggle -->
     <div class="flex items-center gap-3">
-      <a href="/contact" class="hidden sm:inline-flex items-center px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-lg transition-colors">
-        Get in Touch
-      </a>
-      <label for="nav-toggle" class="md:hidden cursor-pointer p-2 rounded-lg hover:bg-slate-100 transition-colors" aria-label="Toggle navigation">
-        <svg class="w-5 h-5 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+      <a href="/contact" class="hidden sm:inline-flex px-5 py-2 text-[11px] font-bold uppercase tracking-[0.15em] bg-black text-white hover:bg-[#4f46e5] transition-colors">Get in Touch</a>
+      <label for="nav-toggle" class="lg:hidden cursor-pointer p-2" aria-label="Toggle navigation">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
         </svg>
       </label>
     </div>
   </nav>
 
-  <!-- Mobile Menu -->
   <input type="checkbox" id="nav-toggle" class="hidden peer" />
-  <div class="md:hidden peer-checked:block hidden border-t border-slate-100 bg-white/95 backdrop-blur-md px-6 pb-4 pt-2">
-    <ul class="flex flex-col gap-3 text-sm font-medium">
+  <div class="lg:hidden hidden peer-checked:block border-t border-black bg-white px-6 py-3">
+    <ul class="text-[11px] font-bold uppercase tracking-[0.15em]">
       {links.map(link => (
-        <li>
-          <a
-            href={link.href}
-            class={`block py-1 transition-colors ${isActive(link.href) ? 'text-indigo-600 font-semibold' : 'text-slate-600 hover:text-indigo-600'}`}
-          >
-            {link.label}
-          </a>
-        </li>
+        <li><a href={link.href} class={`block py-2 ${isActive(link.href) ? 'text-[#4f46e5]' : ''}`}>{link.label}</a></li>
       ))}
-      <li>
-        <a href="/contact" class="inline-flex items-center px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-lg transition-colors mt-1">
-          Get in Touch
-        </a>
-      </li>
     </ul>
   </div>
 </header>

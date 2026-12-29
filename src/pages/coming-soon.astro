@@ -8,22 +8,19 @@ const FORMSPREE_ID = 'mnjbzpbe';
 <BaseLayout
   title="Coming Soon – Nakshara"
   description="Intelligence is arriving. Join the waitlist for the next generation of enterprise AI systems."
-  bodyClass="bg-slate-950 text-slate-300"
+  noindex
 >
   <main class="min-h-screen relative overflow-hidden flex flex-col items-center justify-center px-6 py-20">
-    <!-- Background constellation effect -->
-    <div class="absolute inset-0 z-0 opacity-30 pointer-events-none">
-      <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-indigo-600/20 blur-[120px] rounded-full animate-pulse"></div>
-      <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-amber-500/10 blur-[120px] rounded-full animate-pulse [animation-delay:2s]"></div>
-      
-      <!-- Subtle Grid -->
-      <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"></div>
-    </div>
+    <div class="hidden md:block pointer-events-none" aria-hidden="true">
+    <span class="par absolute top-8 right-[18%] w-12 h-12 rounded-full bg-[#fbbf24] border border-black" style="--d:35px"></span>
+    <span class="par absolute bottom-8 right-10 w-10 h-10 bg-[#ff5a3c] border border-black rotate-12" style="--d:-28px"></span>
+    <span class="par absolute top-1/2 right-[32%] w-7 h-7 bg-[#34d399] border border-black -rotate-12" style="--d:48px"></span>
+  </div>
 
     <div class="relative z-10 max-w-2xl w-full text-center fade-in">
       <!-- Go Back Button -->
       <div class="flex justify-start mb-8 -mt-12">
-        <a href="/" class="flex items-center gap-2 text-slate-500 hover:text-white transition-colors text-sm font-medium group">
+        <a href="/" class="flex items-center gap-2 text-black hover:text-[#4f46e5] transition-colors text-sm font-medium group">
           <svg class="w-4 h-4 transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
           </svg>
@@ -33,24 +30,24 @@ const FORMSPREE_ID = 'mnjbzpbe';
 
       <!-- Logo -->
       <div class="flex justify-center mb-8">
-        <div class="p-4 bg-white/5 backdrop-blur-sm rounded-3xl border border-white/10 shadow-2xl">
-          <Logo size={48} textColor="text-white" />
+        <div class="p-4 border border-black">
+          <Logo size={48} textColor="text-black" />
         </div>
       </div>
 
       <!-- Content -->
-      <span class="inline-block text-amber-400 text-sm font-semibold uppercase tracking-widest mb-4">Launching Soon</span>
-      <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
-        Building the <span class="bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-indigo-600">Future</span> of Enterprise AI
+      <span class="inline-block text-[#ff5a3c] text-sm font-semibold uppercase tracking-widest mb-4">Launching Soon</span>
+      <h1 class="text-4xl md:text-6xl font-bold text-black mb-6 leading-tight">
+        Building the <span class="text-[#4f46e5]">Future</span> of Enterprise AI
       </h1>
-      <p class="text-slate-400 text-lg md:text-xl mb-12 leading-relaxed max-w-lg mx-auto">
+      <p class="text-black text-lg md:text-xl mb-12 leading-relaxed max-w-lg mx-auto">
         Nakshara is crafting the intelligent systems that will power the next decade of industry. Join the elite waitlist to get early access.
       </p>
 
       <!-- Waitlist Form -->
-      <div class="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-2 sm:p-3 shadow-xl max-w-md mx-auto mb-12">
+      <div class="border border-black p-2 sm:p-3 bg-white max-w-md mx-auto mb-12">
         <!-- Success message -->
-        <div id="form-success" class="hidden flex items-center gap-3 bg-emerald-500/20 border border-emerald-500/30 rounded-xl p-3 text-emerald-300 mb-2">
+        <div id="form-success" class="hidden flex items-center gap-3 bg-emerald-500/20 border border-emerald-500/30 rounded-xl p-3 text-emerald-800 mb-2">
           <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
           </svg>
@@ -63,12 +60,12 @@ const FORMSPREE_ID = 'mnjbzpbe';
             name="email" 
             required 
             placeholder="Enter your work email" 
-            class="flex-1 bg-transparent px-4 py-3 text-white text-sm placeholder-slate-500 focus:outline-none transition-all"
+            class="flex-1 bg-transparent px-4 py-3 text-black text-sm placeholder-gray-500 focus:outline-none transition-all"
           />
           <button 
             type="submit" 
             id="submit-btn"
-            class="px-6 py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 text-sm whitespace-nowrap disabled:opacity-50"
+            class="px-6 py-3 bg-black hover:bg-[#4f46e5] text-white font-bold uppercase transition-colors flex items-center justify-center gap-2 text-sm whitespace-nowrap disabled:opacity-50"
           >
             <span id="btn-text">Notify Me</span>
             <span id="btn-loading" class="hidden">
@@ -82,21 +79,21 @@ const FORMSPREE_ID = 'mnjbzpbe';
       </div>
 
       <!-- Social Links -->
-      <div class="flex items-center justify-center gap-8 border-t border-white/5 pt-8">
-        <a href="https://linkedin.com/company/nakshara" target="_blank" class="text-slate-500 hover:text-white transition-colors text-sm font-medium flex items-center gap-2 group">
-          <span class="p-2 bg-slate-900 rounded-lg group-hover:bg-indigo-600 transition-colors">LinkedIn</span>
+      <div class="flex items-center justify-center gap-8 border-t border-black pt-8">
+        <a href="https://linkedin.com/company/nakshara" target="_blank" class="text-black hover:text-[#4f46e5] transition-colors text-sm font-medium flex items-center gap-2 group">
+          <span class="p-2 border border-black group-hover:bg-black group-hover:text-white transition-colors">LinkedIn</span>
         </a>
-        <a href="https://github.com/amruthlp12" target="_blank" class="text-slate-500 hover:text-white transition-colors text-sm font-medium flex items-center gap-2 group">
-          <span class="p-2 bg-slate-900 rounded-lg group-hover:bg-indigo-600 transition-colors">GitHub</span>
+        <a href="https://github.com/amruthlp12" target="_blank" class="text-black hover:text-[#4f46e5] transition-colors text-sm font-medium flex items-center gap-2 group">
+          <span class="p-2 border border-black group-hover:bg-black group-hover:text-white transition-colors">GitHub</span>
         </a>
-        <a href="https://technodrishti.vercel.app/" target="_blank" class="text-slate-500 hover:text-white transition-colors text-sm font-medium flex items-center gap-2 group">
-          <span class="p-2 bg-slate-900 rounded-lg group-hover:bg-indigo-600 transition-colors">Blog</span>
+        <a href="https://technodrishti.vercel.app/" target="_blank" class="text-black hover:text-[#4f46e5] transition-colors text-sm font-medium flex items-center gap-2 group">
+          <span class="p-2 border border-black group-hover:bg-black group-hover:text-white transition-colors">Blog</span>
         </a>
       </div>
     </div>
 
     <!-- Footer Copyright -->
-    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 text-slate-600 text-xs tracking-widest whitespace-nowrap uppercase">
+    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 text-black text-xs tracking-widest whitespace-nowrap uppercase">
       © 2026 Nakshara Technologies · All Rights Reserved
     </div>
   </main>
@@ -140,19 +137,3 @@ const FORMSPREE_ID = 'mnjbzpbe';
     });
   }
 </script>
-
-<style>
-  .fade-in {
-    animation: fadeInUp 0.8s ease-out forwards;
-  }
-  @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-</style>

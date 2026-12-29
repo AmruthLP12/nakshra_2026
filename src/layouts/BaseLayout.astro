@@ -5,15 +5,19 @@ export interface Props {
   title?: string;
   description?: string;
   bodyClass?: string;
+  noindex?: boolean;
 }
 
 const {
   title = 'Nakshara – Smart Systems. Stellar Results.',
   description = 'Nakshara builds intelligent, scalable AI and SaaS systems that empower businesses to innovate, automate, and grow with confidence.',
-  bodyClass = 'bg-gray-50 text-slate-600',
+  bodyClass = 'bg-white text-black',
+  noindex = false,
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://nakshara.vercel.app');
+const site = Astro.site ?? new URL('https://nakshara.vercel.app');
+const canonicalURL = new URL(Astro.url.pathname, site);
+const ogImage = new URL('/og-image.png', site).href;
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -21,7 +25,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://nakshara
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
+    <meta name="theme-color" content="#4f46e5" />
     <link rel="canonical" href={canonicalURL} />
 
     <!-- Google Search Console -->
@@ -34,13 +39,16 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://nakshara
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:site_name" content="Nakshara" />
-    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_IN" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content="/og-image.png" />
+    <meta name="twitter:image" content={ogImage} />
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -54,18 +62,40 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://nakshara
       "logo": "https://nakshara.vercel.app/favicon.svg",
       "sameAs": [
         "https://linkedin.com/company/nakshara",
-        "https://github.com/nakshara",
-        "https://x.com/nakshara",
+        "https://github.com/amruthlp12",
         "https://amruthlp.vercel.app",
         "https://technodrishti.vercel.app/"
       ],
-      "description": "Nakshara builds intelligent, scalable AI and SaaS systems for the modern enterprise."
+      "description": "Nakshara builds high-performance websites, dedicated software, SaaS and AI systems.",
+      "email": "naksharatech@gmail.com",
+      "telephone": "+91-97393-37301",
+      "address": { "@type": "PostalAddress", "addressLocality": "Bengaluru", "addressCountry": "IN" }
     })} />
     <slot name="head" />
 
     <title>{title}</title>
   </head>
-  <body class={`${bodyClass} antialiased`}>
+  <body class={`swiss ${bodyClass} antialiased`}>
     <slot />
+
+    <script>
+      // Mouse parallax + card tilt. Only for a real mouse, and not with reduced motion.
+      if (matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+        let frame = 0;
+        document.body.addEventListener('pointermove', (e) => {
+          cancelAnimationFrame(frame);
+          frame = requestAnimationFrame(() => {
+            document.body.style.setProperty('--mx', String((e.clientX / innerWidth) * 2 - 1));
+            document.body.style.setProperty('--my', String((e.clientY / innerHeight) * 2 - 1));
+            const card = (e.target as Element).closest<HTMLElement>('.project-card');
+            if (card) {
+              const r = card.getBoundingClientRect();
+              card.style.setProperty('--cx', String((e.clientX - r.left) / r.width - 0.5));
+              card.style.setProperty('--cy', String((e.clientY - r.top) / r.height - 0.5));
+            }
+          });
+        });
+      }
+    </script>
   </body>
 </html>

@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import PageHero from '../components/PageHero.astro';
+import Footer from '../components/Footer.astro';
+---
+<BaseLayout title="Page not found | Nakshara" description="The page you were looking for does not exist." noindex>
+  <Navbar />
+  <main>
+    <PageHero title="Page not found" subtitle="The page you were looking for has moved or no longer exists." breadcrumb="404" />
+  </main>
+  <Footer />
+</BaseLayout>
